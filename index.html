@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CasaCreada</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/69/69524.png">
+<style>
+body { font-family: Arial; margin:0; }
+header { background:#2c3e50; color:white; padding:15px; text-align:center; }
+
+.seccion { display:none; padding:20px; text-align:center; }
+.activa { display:block; }
+
+.card {
+    display:inline-block;
+    width:300px;
+    margin:10px;
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+img { width:100%; }
+
+button {
+    background:#e67e22;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    margin:5px;
+}
+
+input, textarea {
+    display:block;
+    margin:10px auto;
+    padding:10px;
+    width:80%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏠 CasaCreada</h1>
+</header>
+
+<div id="inicio" class="seccion activa">
+
+<h2 id="saludo"></h2>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be">
+<h3>Casa Moderna</h3>
+<p>$120,000</p>
+<button onclick="mostrar('casa1')">Ver más</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6">
+<h3>Casa Familiar</h3>
+<p>$95,000</p>
+<button onclick="mostrar('casa2')">Ver más</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+<h3>Casa de Lujo</h3>
+<p>$250,000</p>
+<button onclick="mostrar('casa3')">Ver más</button>
+</div>
+
+<br>
+<button onclick="mostrar('contacto')">📩 Contacto</button>
+
+</div>
+
+<div id="casa1" class="seccion">
+<h1>Casa Moderna</h1>
+<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" width="400">
+<p>Precio: $120,000</p>
+<p>Casa moderna con acabados de lujo.</p>
+<button onclick="mostrar('inicio')">⬅ Volver</button>
+</div>
+
+<div id="casa2" class="seccion">
+<h1>Casa Familiar</h1>
+<img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" width="400">
+<p>Precio: $95,000</p>
+<p>Ideal para familias.</p>
+<button onclick="mostrar('inicio')">⬅ Volver</button>
+</div>
+
+<div id="casa3" class="seccion">
+<h1>Casa de Lujo</h1>
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" width="400">
+<p>Precio: $250,000</p>
+<p>Casa exclusiva con piscina.</p>
+<button onclick="mostrar('inicio')">⬅ Volver</button>
+</div>
+
+<div id="contacto" class="seccion">
+<h1>Contáctanos</h1>
+
+<form onsubmit="enviar(event)">
+<input type="text" placeholder="Nombre" required>
+<input type="email" placeholder="Correo" required>
+<textarea placeholder="Mensaje"></textarea>
+<button type="submit">Enviar</button>
+</form>
+
+<button onclick="mostrar('inicio')">⬅ Volver</button>
+</div>
+
+<script>
+function saludo() {
+    let hora = new Date().getHours();
+    let mensaje = "";
+
+    if (hora < 12) mensaje = "Buenos días 👋";
+    else if (hora < 18) mensaje = "Buenas tardes 👋";
+    else mensaje = "Buenas noches 👋";
+
+    document.getElementById("saludo").innerText = mensaje + " - Bienvenido a CasaCreada";
+}
+
+function mostrar(id) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+    document.getElementById(id).classList.add('activa');
+}
+
+function enviar(event) {
+    event.preventDefault();
+    alert("Mensaje enviado correctamente ✅");
+}
+
+saludo();
+</script>
+
+</body>
+</html>
